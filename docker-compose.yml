@@ -1,0 +1,14 @@
+services:
+  storepal:
+    build: .
+    ports:
+      - "3000:8000"
+    environment:
+      STOREPAL_DB: /data/storepal.sqlite3
+      STOREPAL_DEMO: "${STOREPAL_DEMO:-1}"
+      WISPR_API_KEY: "${WISPR_API_KEY:-}"
+    volumes:
+      - storepal-data:/data
+
+volumes:
+  storepal-data:

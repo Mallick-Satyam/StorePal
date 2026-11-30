@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!app.py
+!domain.py
+!local_voice.py
+!web/
+!web/index.html
+!web/style.css
+!web/dist/
+!web/dist/*.js

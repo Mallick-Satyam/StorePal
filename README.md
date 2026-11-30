@@ -2,7 +2,17 @@
 
 Storepal is a single-shop prototype for capturing sales and deliveries, tracking stock, and using customer requests to decide what to try selling. FastAPI serves the frontend and owns the SQLite ledger. The browser encodes microphone audio before sending it to the server, so the build needs no FFmpeg installation.
 
-## Run locally
+## Run with Docker Compose
+
+From the cloned repository, run:
+
+```text
+docker compose up --build
+```
+
+Open [Storepal on port 3000](http://localhost:3000/) and fill in the shop setup form. The app starts without a `.env` file or API key. Use the command field to test every demo flow with typed input. Where the browser supports speech recognition, it can also use the microphone without a Wispr key. To enable Wispr Flow, copy `.env.example` to `.env` and set your own key. Stop the container with `docker compose down`. The named volume retains the shop ledger.
+
+## Run locally with Python
 
 For a browser-friendly walkthrough, open [LOCAL-SETUP.html](LOCAL-SETUP.html) directly from the cloned folder.
 
