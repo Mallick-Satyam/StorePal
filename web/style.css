@@ -1,0 +1,56 @@
+:root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #212b23; background: #f5f5ed; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.top { min-height: 64px; background: #173d31; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 max(16px, calc((100vw - 520px)/2)); gap: 12px; }
+.brand { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; font-size: 22px; font-weight: 750; }
+.mark { background: #e3eec9; color: #173d31; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; }
+.top label { font-size: 13px; display: flex; align-items: center; gap: 8px; }
+select, input, button { font: inherit; }
+select { padding: 6px; border-radius: 6px; }
+main { max-width: 552px; padding: 20px 16px 28px; margin: auto; }
+.intro, .section-title, .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.intro { margin-bottom: 24px; }
+.date { margin: 0 0 4px; color: #57675b; }
+h1 { font-size: clamp(26px, 5vw, 39px); margin: 0; letter-spacing: -.04em; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+.demo, .low { background: #f5ead0; color: #754e14; padding: 5px 9px; border-radius: 20px; font-size: 12px; white-space: nowrap; }
+.layout, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.panel { background: #fffefa; border: 1px solid #dce1d5; border-radius: 16px; padding: 16px; }
+.muted { color: #59685c; font-size: 14px; }
+p.muted { margin: 0; }
+.voice { background: #edf3e5; min-height: 180px; border-radius: 12px; margin: 16px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; text-align: center; padding: 14px; }
+button { cursor: pointer; background: #205744; color: white; border: 1px solid transparent; border-radius: 8px; min-height: 44px; padding: 7px 12px; }
+button:disabled { cursor: default; opacity: .55; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #a27422; outline-offset: 2px; }
+.mic { width: 82px; height: 82px; border-radius: 50%; display: grid; place-items: center; touch-action: manipulation; }
+.mic.recording { background: #a03631; }
+.command { display: flex; gap: 8px; }
+input { min-width: 0; flex: 1; padding: 9px 10px; border: 1px solid #bfcbbf; border-radius: 8px; }
+.examples, .actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.examples button, .quiet { color: #205744; background: #f3f6ef; border-color: #d9e3d7; font-size: 13px; }
+.response, .draft { background: #f3f6ef; border-radius: 10px; padding: 12px; margin-top: 12px; line-height: 1.45; }
+.draft label { display: grid; gap: 4px; margin: 8px 0; }
+.draft select { width: 100%; }
+.total { display: block; font-size: 36px; font-weight: 750; letter-spacing: -.05em; margin: 4px 0 10px; }
+.row { padding: 10px 0; border-top: 1px solid #e7e9e0; }
+.row:last-child { padding-bottom: 0; }
+.history { margin-top: 18px; }
+.history .section-title { margin-bottom: 8px; }
+.catalogue { margin-top: 12px; }
+#inventory { max-height: 24rem; overflow: auto; }
+.catalogue summary { cursor: pointer; color: #205744; padding: 8px 0; font-weight: 650; }
+.catalogue form, .catalogue label { display: grid; gap: 7px; }
+.catalogue input { min-height: 44px; width: 100%; }
+.sale-line { border: 1px solid #d9e3d7; border-radius: 8px; margin-block: 8px; padding: 8px; min-width: 0; }
+.setup-panel h1 { margin-bottom: 8px; }
+.setup-panel form { display: grid; gap: 14px; margin-top: 20px; }
+.setup-panel label { display: grid; gap: 5px; font-weight: 600; }
+.setup-panel input { min-height: 44px; }
+.setup-panel .actions { margin-top: 0; }
+.intro h1, #shop-location { overflow-wrap: anywhere; }
+#edit-profile { flex-shrink: 0; }
+.examples button { flex: 1 1 auto; }
+select { min-height: 44px; max-width: 100%; background: #fffefa; color: #173d31; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 350px) { main { padding-inline: 10px; } .intro { align-items: flex-start; } .row { gap: 6px; } }

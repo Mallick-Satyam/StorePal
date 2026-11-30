@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run Storepal locally</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #202b25; background: #f5f5ed; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.6; }
+    header { background: #173d31; color: #fff; padding: 2rem 1.25rem; }
+    header > div, main { max-width: 48rem; margin: auto; }
+    header p, h1 { margin: 0; }
+    h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.1; margin-block: .35rem .8rem; }
+    h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
+    main { padding: 1.25rem; display: grid; gap: 1rem; }
+    section, details { background: #fffefa; border: 1px solid #dce1d5; border-radius: 1rem; padding: 1.15rem; }
+    p { margin: .45rem 0 .9rem; }
+    p:last-child { margin-bottom: 0; }
+    ol, ul { padding-left: 1.35rem; margin-bottom: 0; }
+    li + li { margin-top: .55rem; }
+    a { color: #205744; text-underline-offset: .16em; }
+    .open { display: inline-block; background: #205744; color: #fff; border-radius: .55rem; padding: .65rem 1rem; font-weight: 650; }
+    pre { overflow: auto; background: #edf3e5; padding: .65rem .85rem; border-radius: .55rem; margin: .55rem 0; }
+    code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
+    summary { cursor: pointer; font-weight: 650; }
+    :focus-visible { outline: 3px solid #a27422; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p>Storepal</p>
+      <h1>Run the demo locally</h1>
+      <p>Set up a shop, record a sale, and see what Storepal recommends ordering next.</p>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="start">
+      <h2 id="start">Get started</h2>
+      <ol>
+        <li>Clone the Git repository linked in the submission and open a terminal in the cloned folder that contains <code>run.py</code>.</li>
+        <li>Install <a href="https://www.python.org/downloads/">Python 3.11 or later</a>. The first run needs access to PyPI or a configured Python package mirror.</li>
+        <li>Start Storepal:
+          <pre><code>python run.py</code></pre>
+          If your system uses <code>python3</code>, run <code>python3 run.py</code>. The launcher creates a local virtual environment and installs the Python dependencies. The compiled frontend ships with the repo, so you can run the demo without Node.js.
+        </li>
+        <li>When the terminal shows that Uvicorn is running, open Storepal and keep the terminal open.
+          <p><a class="open" href="http://127.0.0.1:8000/">Open Storepal on port 8000</a></p>
+        </li>
+      </ol>
+    </section>
+    <section aria-labelledby="demo">
+      <h2 id="demo">Try a sale and a recommendation</h2>
+      <ol>
+        <li>Enter a shop name, city, and owner name. For example, enter Kolkata to see Bengali suggested. You can choose another language.</li>
+        <li>Say or type <q>Paanch rupaye wale Parle-G ke do packet, cash.</q> Review the draft and confirm. On a fresh demo, recorded cash sales rise by ₹10 and the ₹5 packets go from ten to eight.</li>
+        <li>Tap <strong>Restock list</strong> to see the ₹5 pack flagged. Tap <strong>What should I try?</strong> to see the ragi biscuit trial and its sample cost.</li>
+        <li>Say or type <q>Add product jaggery, price 60 rupees, stock 12, also called gud.</q> Confirm the product, then try <q>Two Lay’s and one gud, UPI.</q> Confirm to log one sale for both items.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="voice">
+      <h2 id="voice">Use voice input</h2>
+      <p>Choose your language, tap the microphone once, and allow microphone access if prompted. Recording ends after about two seconds of quiet after speech, or three seconds if you stay quiet.</p>
+      <p>For <strong>Wispr Flow</strong>, set <code>WISPR_API_KEY</code> in the terminal environment before starting Storepal. With no key, Storepal uses local Whisper when installed, or browser speech recognition where available. If microphone input is unavailable, type or use keyboard dictation in the command field and tap <strong>Send</strong> to exercise the same confirmation flow.</p>
+      <p><a href="README.md">See the repository README for local Whisper setup</a></p>
+    </section>
+    <details>
+      <summary>Troubleshooting and shutdown</summary>
+      <ul>
+        <li>If port 8000 is busy, run <code>python run.py --port 8001</code> and open <a href="http://127.0.0.1:8001/">127.0.0.1:8001</a>.</li>
+        <li>If the launcher cannot find the frontend, check that the cloned repo contains <code>web/dist/main.js</code>.</li>
+        <li>The local link opens on the computer running the server. Phone microphone testing requires serving the app over HTTPS.</li>
+        <li>To stop Storepal, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the server terminal.</li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>

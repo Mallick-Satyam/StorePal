@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Storepal — Shop dashboard</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="top"><a href="/" class="brand"><span class="mark" aria-hidden="true">▤</span> Storepal</a>
+    <label id="voice-settings" hidden><span class="sr-only">Voice language</span><select id="language">
+      <option value="en-IN">English</option><option value="hi-IN">हिन्दी</option>
+      <option value="bn-IN">বাংলা</option><option value="pa-IN">ਪੰਜਾਬੀ</option>
+      <option value="ta-IN">தமிழ்</option><option value="te-IN">తెలుగు</option>
+      <option value="kn-IN">ಕನ್ನಡ</option><option value="ml-IN">മലയാളം</option>
+    </select></label>
+  </header>
+  <main id="setup" hidden>
+    <section class="panel setup-panel">
+      <h1>Set up your shop</h1>
+      <p class="muted">Tell Storepal a little about your shop to get started.</p>
+      <form id="profile-form">
+        <label>Shop name <input id="shop-name" autocomplete="organization" required maxlength="80"></label>
+        <label>City <input id="shop-city" autocomplete="address-level2" required maxlength="60"></label>
+        <label>Owner name <input id="owner-name" autocomplete="name" required maxlength="80"></label>
+        <label>Preferred voice language <select id="setup-language"></select></label>
+        <p class="muted" id="language-hint" aria-live="polite">Choose the language you use at the counter.</p>
+        <div class="actions"><button type="submit" id="profile-save">Start using Storepal</button><button type="button" class="quiet" id="profile-cancel" hidden>Cancel</button></div>
+      </form>
+    </section>
+  </main>
+  <main id="dashboard" hidden>
+    <div class="intro"><div><p class="date" id="date"></p><h1 id="shop-heading"></h1><p class="muted" id="shop-location"></p></div><button type="button" class="quiet" id="edit-profile">Edit shop</button></div>
+    <div class="layout">
+      <section class="panel assistant">
+        <h2>Shop assistant</h2>
+        <p class="muted" id="owner-greeting"></p>
+        <div class="voice">
+          <button class="mic" id="mic" aria-label="Start recording" aria-pressed="false" disabled><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></button>
+          <strong id="voice-label" aria-live="polite">Tap to speak</strong>
+          <span class="muted" id="voice-note">Checking microphone availability…</span>
+        </div>
+        <form id="command" class="command">
+          <input id="text" aria-label="Type or dictate a command" placeholder="Type or dictate a command…" required maxlength="500">
+          <button type="submit">Send</button>
+        </form>
+        <div class="examples"><button data-text="Aaj kitni bikri hui?">Today’s sales</button><button data-text="Kal kya mangwana hai?">Restock list</button><button data-text="Kya naya rakh sakta hoon?">What should I try?</button><button data-text="Add product">New product</button></div>
+        <div id="response" aria-live="polite" class="response" hidden></div>
+        <div id="draft"></div>
+      </section>
+      <div class="side">
+        <section class="panel"><h2>Today’s sales</h2><div id="sales">Loading…</div></section>
+        <section class="panel"><h2>Inventory</h2><div id="inventory">Loading…</div>
+          <details class="catalogue"><summary>Add a product</summary>
+            <form id="add-product">
+              <label>Product name <input name="name" required maxlength="80" placeholder="e.g. Toor dal 1 kg"></label>
+              <label>Selling price (₹) <input name="price" type="number" min="0.01" step="0.01" required></label>
+              <label>Opening quantity <input name="stock" type="number" min="0" step="1" required value="0"></label>
+              <label>Reorder at or below <input name="threshold" type="number" min="0" step="1" required value="0"></label>
+              <label>Names you say (optional, comma-separated) <input name="aliases" placeholder="toor dal, arhar dal"></label>
+              <button type="submit">Save product</button>
+              <p id="catalogue-status" class="muted" aria-live="polite"></p>
+            </form>
+          </details>
+        </section>
+      </div>
+    </div>
+    <section class="panel history"><div class="section-title"><h2>Recent activity</h2><button id="reset" class="quiet">Reset demo</button></div><div id="history">Loading…</div></section>
+  </main>
+  <script type="module" src="/assets/dist/main.js"></script>
+</body>
+</html>
